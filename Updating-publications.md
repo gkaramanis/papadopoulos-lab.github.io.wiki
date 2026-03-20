@@ -26,6 +26,12 @@ Papers are fetched from ORCID profiles. If something is missing:
 
 Automatically on the 1st of every month. You can also trigger a manual fetch from the **Actions** tab on GitHub: select **Fetch publications** and click **Run workflow**.
 
+## Removing a paper from the list
+
+Open `publications.bib` in the repository, find the entry for the paper (each entry starts with `@article{` or similar and ends with a closing `}`), delete the whole block, and save. Then re-render the site locally and push.
+
+If you want to make sure the paper is never re-added by the automation, also label its GitHub issue as **publication: rejected** (or open a new issue for it and reject it).
+
 ## Who is included?
 
 All lab members listed in `members.csv` in the repository with an ORCID ID. Only papers published on or after each member's join date are included.
