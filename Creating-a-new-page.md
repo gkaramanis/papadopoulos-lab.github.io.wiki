@@ -1,10 +1,14 @@
 # Creating a new page
 
-Blog posts are published by opening an issue and need no coding. A new **page**, the kind that appears in the top menu, is different: it means editing the site source. You need the repository cloned and [Quarto](https://quarto.org/docs/get-started/) installed.
+Blog posts are published by opening an issue. A new **page**, the kind that appears in the top menu, means editing the site source.
+
+You do not need to install anything. The site is rebuilt automatically whenever a change reaches the `main` branch, so you can do all of this in your browser on GitHub. Editing locally works too, if you prefer.
 
 ## 1. Create the file
 
-Pages live at the top level of the repository, one `.qmd` file each. Name it after the URL you want, so `resources.qmd` becomes `resources.html`.
+Pages live at the top level of the repository, one `.qmd` file each. Name it after the address you want, so `resources.qmd` becomes `resources.html`.
+
+On GitHub, use **Add file** then **Create new file**.
 
 Start with the front matter, the block fenced by `---` at the very top:
 
@@ -19,17 +23,17 @@ draft: true
 
 Then write the body in Markdown below it.
 
-Only `.qmd` files become pages. A `.md` file is ignored, which is deliberate, so that notes kept in the repository never end up published.
+Only `.qmd` files become pages. A `.md` file is ignored, so notes kept in the repository never end up published.
 
 ## 2. Keep it hidden while you write
 
-`draft: true` in the front matter hides the page completely. It stays out of the menu, the search index and the sitemap, and anyone reaching the URL gets a blank page.
+`draft: true` hides the page completely. It stays out of the menu, the search index and the sitemap, and anyone reaching the address gets a blank page.
 
-Leave it in place until the page is finished. Delete that one line to publish.
+Leave it there until the page is finished. Delete that one line to publish.
 
 ## 3. Add it to the menu
 
-Open `_quarto.yml` and add the file to the list under `navbar: right:`, in the position you want it to appear:
+Open `_quarto.yml` and add the file under `navbar: right:`, in the position you want:
 
 ```yaml
   navbar:
@@ -39,26 +43,25 @@ Open `_quarto.yml` and add the file to the list under `navbar: right:`, in the p
       - publications.qmd
 ```
 
-A draft page is skipped here automatically, so you can add it now and it will appear only when you remove `draft: true`.
+A draft page is skipped automatically, so you can add it now and it will appear only once you remove `draft: true`.
 
-## 4. Preview it
+## 4. Commit
+
+Commit to `main`, or open a pull request if you would rather someone looked first.
+
+A GitHub Action then renders the site and publishes it. Watch it under the **Actions** tab. It takes a few minutes. If the run fails, the page had an error in it and the live site is left untouched.
+
+## Seeing a draft before you publish it
+
+Draft pages are blank on the live site by design, so you cannot preview one there.
+
+If you work locally and have [Quarto](https://quarto.org/docs/get-started/) installed, this renders every draft in full and puts them back in the menu:
 
 ```bash
-quarto preview
+quarto render --profile drafts
 ```
 
-This opens the site in your browser and reloads as you save. A draft page will not be in the menu, so open its address directly, adding `/resources.html` to the address the preview prints.
-
-Stop the preview with Ctrl-C.
-
-## 5. Publish it
-
-1. Remove `draft: true` from the front matter
-2. Run `quarto render`
-3. Commit **both** the `.qmd` file and everything that changed inside `docs/`
-4. Push
-
-The `docs/` folder is the built website that GitHub serves, which is why it has to be committed too. The site updates a minute or two after the push.
+Then open the files it writes into `_site/`. A normal `quarto render` and the published site are unaffected.
 
 ## Making a page that lists other pages
 
@@ -73,7 +76,7 @@ listing:
   contents: workshops-items
   type: grid
   grid-columns: 2
-  sort: date
+  sort: "date desc"
 ---
 ```
 
@@ -81,7 +84,7 @@ Each file in `workshops-items/` then needs a `title` and a `date` in its front m
 
 ## Styling
 
-The site has its own set of styles in `custom.scss`. Rather than writing new CSS, reuse what the other pages use:
+The site has its own styles in `custom.scss`. Rather than writing new CSS, reuse what the other pages use:
 
 | class | what it looks like | used on |
 | --- | --- | --- |
@@ -105,3 +108,5 @@ We conduct large-scale population studies using Swedish health registries.
 Put images in `resources/` and link them relatively, as `![](resources/name.jpeg)`.
 
 Photographs come off a phone or camera far larger than the site needs, and the browser downloads the whole file however small it is displayed. Shrink them first. For a profile photo, crop square on the face and resize to 460 pixels, which lands around 35 KB.
+
+Paper PDFs go in `articles/` instead, named `<year>-<first author surname>.pdf`. The publications page picks them up on its own and adds a PDF link to the matching entry.
