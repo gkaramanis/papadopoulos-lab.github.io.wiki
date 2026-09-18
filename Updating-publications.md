@@ -7,10 +7,14 @@ Publications are fetched automatically from ORCID once a month. Each new paper o
 1. Go to the **Issues** tab on GitHub
 2. Filter by label **publication: pending** — these are papers waiting for review
 3. Open an issue and check the citation details
-4. Change the label to one of:
+4. Replace the **publication: pending** label with one of:
    - **publication: approved** — the paper will be added to the website
    - **publication: rejected** — the paper will be permanently excluded
-5. Close the issue
+5. Close the issue. GitHub asks how to close it: pick **Close as completed**
+   for an approved paper, or **Close as not planned** for a rejected one.
+   Either choice is fine, because only the label decides what happens.
+   Always set the label before closing, since the label is what starts the
+   update.
 
 The website updates automatically within a few minutes of approving.
 
